@@ -281,6 +281,11 @@ public partial class MainWindow : Window
         }
 
         core.Navigate(HomeUrl);
+
+        if (_settings.CheckUpdatesOnStartup)
+        {
+            _ = CheckForUpdatesOnStartupAsync();
+        }
     }
 
     private string BuildBrowserArguments()
@@ -1115,13 +1120,8 @@ public partial class MainWindow : Window
 
         if (core.Source is null)
         {
-        core.Navigate(HomeUrl);
-
-        if (_settings.CheckUpdatesOnStartup)
-        {
-            _ = CheckForUpdatesOnStartupAsync();
+            core.Navigate(HomeUrl);
         }
-    }
         else
         {
             core.Reload();
