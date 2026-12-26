@@ -1,0 +1,86 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <Package Name="DeepSeek"
+           Manufacturer="MultiTool"
+           Version="1.0.0"
+           UpgradeCode="B7F0D6A2-3C41-4E88-9A5B-2F7C1D9E4A61"
+           Scope="perUser"
+           Compressed="yes"
+           Language="1049">
+
+    <MajorUpgrade DowngradeErrorMessage="Более новая версия DeepSeek уже установлена." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon" SourceFile="..\DeepSeekDesktop\app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPHELPLINK" Value="https://chat.deepseek.com/" />
+
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Запустить DeepSeek" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="DSDATADIR" Name="DeepSeekDesktop" />
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="DeepSeek" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppMenuFolder" Name="DeepSeek" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="..\DeepSeekDesktop\dist\DeepSeek.exe" />
+    </ComponentGroup>
+
+    <Component Id="StartMenuShortcut" Directory="INSTALLFOLDER" Guid="*">
+      <Shortcut Id="StartMenuShortcut"
+                Directory="AppMenuFolder"
+                Name="DeepSeek"
+                Target="[INSTALLFOLDER]DeepSeek.exe"
+                WorkingDirectory="INSTALLFOLDER" />
+      <RemoveFolder Id="RemoveAppMenuFolder" Directory="AppMenuFolder" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\MultiTool\DeepSeek" Name="startmenu" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Component Id="DesktopShortcut" Directory="INSTALLFOLDER" Guid="*">
+      <Shortcut Id="DesktopShortcut"
+                Directory="DesktopFolder"
+                Name="DeepSeek"
+                Target="[INSTALLFOLDER]DeepSeek.exe"
+                WorkingDirectory="INSTALLFOLDER" />
+      <RegistryValue Root="HKCU" Key="Software\MultiTool\DeepSeek" Name="desktop" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Component Id="AppDataCleanup" Directory="INSTALLFOLDER" Guid="*">
+      <RegistryValue Root="HKCU" Key="Software\MultiTool\DeepSeek" Name="cleanup" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+    <Feature Id="Main" Title="DeepSeek" Description="Приложение для чата с DeepSeek" Level="1" AllowAbsent="no">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="AppDataCleanup" />
+    </Feature>
+
+    <Feature Id="DesktopShortcutFeature" Title="Ярлык на рабочем столе" Description="Создать ярлык DeepSeek на рабочем столе" Level="1">
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+    <CustomAction Id="LaunchApp"
+                  ExeCommand="&quot;[INSTALLFOLDER]DeepSeek.exe&quot;"
+                  Directory="SystemFolder"
+                  Execute="immediate"
+                  Return="ignore" />
+
+    <InstallExecuteSequence>
+      <Custom Action="LaunchApp" After="InstallFinalize" Condition='WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND UILevel &gt; 2' />
+    </InstallExecuteSequence>
+
+    <ui:WixUI Id="WixUI_FeatureTree" />
+    <WixVariable Id="WixUILicenseRtf" Value="license.rtf" />
+
+  </Package>
+</Wix>

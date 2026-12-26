@@ -1,0 +1,380 @@
+﻿<Window x:Class="DeepSeekDesktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="DeepSeek"
+        Height="840" Width="1200"
+        MinHeight="520" MinWidth="820"
+        WindowStartupLocation="CenterScreen"
+        Icon="/app.ico"
+        Background="{DynamicResource WindowBg}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+
+    <Window.Resources>
+        <Style x:Key="ToolButton" TargetType="Button">
+            <Setter Property="Width" Value="34"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="1,0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="7">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Hover}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Pressed}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.35"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DarkMenu" TargetType="Menu">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Menu">
+                        <ItemsPresenter/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TopMenuItem" TargetType="MenuItem">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="MenuItem">
+                        <Grid>
+                            <Border x:Name="Bd" Background="Transparent" CornerRadius="6" Padding="10,5">
+                                <ContentPresenter ContentSource="Header"
+                                                  RecognizesAccessKey="True"
+                                                  VerticalAlignment="Center"/>
+                            </Border>
+                            <Popup x:Name="PART_Popup"
+                                   Placement="Bottom"
+                                   IsOpen="{TemplateBinding IsSubmenuOpen}"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="Fade">
+                                <Border Background="{DynamicResource MenuPopupBg}"
+                                        BorderBrush="{DynamicResource MenuPopupBorder}"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Padding="4"
+                                        Margin="0,4,0,0"
+                                        MinWidth="215">
+                                    <StackPanel IsItemsHost="True"
+                                                KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Hover}"/>
+                            </Trigger>
+                            <Trigger Property="IsSubmenuOpen" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Hover}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DarkMenuItem" TargetType="MenuItem">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="MenuItem">
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="6" Padding="10,6">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="Check"
+                                           Text="&#xE73E;"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="11"
+                                           Foreground="#7FA0FF"
+                                           Margin="0,0,8,0"
+                                           VerticalAlignment="Center"
+                                           Visibility="Collapsed"/>
+                                <ContentPresenter Grid.Column="1"
+                                                  ContentSource="Header"
+                                                  RecognizesAccessKey="True"
+                                                  VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2"
+                                           Text="{TemplateBinding InputGestureText}"
+                                           Foreground="{DynamicResource TextSecondary}"
+                                           FontSize="11"
+                                           Margin="24,0,0,0"
+                                           VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource MenuHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Check" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DarkSeparator" TargetType="Separator">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Separator">
+                        <Border Height="1" Background="{DynamicResource Separator}" Margin="6,4"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PanelButton" TargetType="Button">
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Margin" Value="4,0,0,0"/>
+            <Setter Property="Background" Value="{DynamicResource ButtonBg}"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonBorder}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style TargetType="TabItem">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{DynamicResource ToolbarBg}"
+                BorderBrush="{DynamicResource ToolbarBorder}" BorderThickness="0,0,0,1">
+            <Grid Margin="8,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Menu Grid.Column="0" Style="{StaticResource DarkMenu}" VerticalAlignment="Center">
+                    <MenuItem Header="Приложение" Style="{StaticResource TopMenuItem}">
+                        <MenuItem Header="Настройки…" Style="{StaticResource DarkMenuItem}" Click="Settings_Click"/>
+                        <MenuItem Header="Открыть в браузере" Style="{StaticResource DarkMenuItem}" Click="OpenInBrowser_Click"/>
+                        <MenuItem Header="Копировать ссылку" Style="{StaticResource DarkMenuItem}" Click="CopyLink_Click"/>
+                        <MenuItem Header="Экспорт чата…" Style="{StaticResource DarkMenuItem}" Click="ExportChat_Click"/>
+                        <MenuItem Header="Экспорт чатов…" Style="{StaticResource DarkMenuItem}" Click="ExportAllChats_Click"/>
+                        <Separator Style="{StaticResource DarkSeparator}"/>
+                        <MenuItem Header="Папка с данными" Style="{StaticResource DarkMenuItem}" Click="OpenDataFolder_Click"/>
+                        <MenuItem Header="Журнал приложения" Style="{StaticResource DarkMenuItem}" Click="OpenLog_Click"/>
+                        <MenuItem Header="Файл настроек" Style="{StaticResource DarkMenuItem}" Click="OpenSettingsFile_Click"/>
+                        <Separator Style="{StaticResource DarkSeparator}"/>
+                        <MenuItem x:Name="DevToolsMenuItem" Header="Инструменты разработчика" InputGestureText="F12" Style="{StaticResource DarkMenuItem}" Click="DevTools_Click"/>
+                        <MenuItem Header="Обновить страницу" InputGestureText="F5" Style="{StaticResource DarkMenuItem}" Click="Reload_Click"/>
+                        <MenuItem Header="Проверить обновления…" Style="{StaticResource DarkMenuItem}" Click="CheckUpdates_Click"/>
+                        <Separator Style="{StaticResource DarkSeparator}"/>
+                        <MenuItem Header="О программе" Style="{StaticResource DarkMenuItem}" Click="About_Click"/>
+                        <MenuItem Header="Выход" Style="{StaticResource DarkMenuItem}" Click="Exit_Click"/>
+                    </MenuItem>
+                    <MenuItem Header="Редактировать" Style="{StaticResource TopMenuItem}">
+                        <MenuItem Header="Отменить" InputGestureText="Ctrl+Z" Style="{StaticResource DarkMenuItem}" Click="Undo_Click"/>
+                        <MenuItem Header="Повторить" InputGestureText="Ctrl+Y" Style="{StaticResource DarkMenuItem}" Click="Redo_Click"/>
+                        <Separator Style="{StaticResource DarkSeparator}"/>
+                        <MenuItem Header="Вырезать" InputGestureText="Ctrl+X" Style="{StaticResource DarkMenuItem}" Click="Cut_Click"/>
+                        <MenuItem Header="Копировать" InputGestureText="Ctrl+C" Style="{StaticResource DarkMenuItem}" Click="Copy_Click"/>
+                        <MenuItem Header="Вставить" InputGestureText="Ctrl+V" Style="{StaticResource DarkMenuItem}" Click="Paste_Click"/>
+                        <MenuItem Header="Удалить" Style="{StaticResource DarkMenuItem}" Click="Delete_Click"/>
+                        <Separator Style="{StaticResource DarkSeparator}"/>
+                        <MenuItem Header="Выбрать всё" InputGestureText="Ctrl+A" Style="{StaticResource DarkMenuItem}" Click="SelectAll_Click"/>
+                    </MenuItem>
+                    <MenuItem Header="Вид" Style="{StaticResource TopMenuItem}">
+                        <MenuItem x:Name="BackButton" Header="Назад" InputGestureText="Alt+←" Style="{StaticResource DarkMenuItem}" Click="Back_Click" IsEnabled="False"/>
+                        <MenuItem x:Name="ForwardButton" Header="Вперёд" InputGestureText="Alt+→" Style="{StaticResource DarkMenuItem}" Click="Forward_Click" IsEnabled="False"/>
+                        <MenuItem Header="Обновить" InputGestureText="F5" Style="{StaticResource DarkMenuItem}" Click="Reload_Click"/>
+                        <MenuItem Header="На главную" Style="{StaticResource DarkMenuItem}" Click="Home_Click"/>
+                        <Separator Style="{StaticResource DarkSeparator}"/>
+                        <MenuItem Header="Увеличить масштаб" InputGestureText="Ctrl +" Style="{StaticResource DarkMenuItem}" Click="ZoomIn_Click"/>
+                        <MenuItem Header="Уменьшить масштаб" InputGestureText="Ctrl −" Style="{StaticResource DarkMenuItem}" Click="ZoomOut_Click"/>
+                        <MenuItem Header="Сбросить масштаб" InputGestureText="Ctrl 0" Style="{StaticResource DarkMenuItem}" Click="ZoomReset_Click"/>
+                        <Separator Style="{StaticResource DarkSeparator}"/>
+                        <MenuItem x:Name="FullscreenItem" Header="Во весь экран" InputGestureText="F11" Style="{StaticResource DarkMenuItem}" Click="Fullscreen_Click"/>
+                        <MenuItem x:Name="TopmostItem" Header="Поверх всех окон" IsCheckable="True" Style="{StaticResource DarkMenuItem}" Click="Topmost_Click"/>
+                    </MenuItem>
+                </Menu>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                    <Border Width="1" Height="18" Background="{DynamicResource Separator}" Margin="0,0,6,0"/>
+                    <Button x:Name="BackNavButton" Style="{StaticResource ToolButton}" Content="&#xE72B;"
+                            ToolTip="Назад" Click="Back_Click" IsEnabled="False"/>
+                    <Button x:Name="ForwardNavButton" Style="{StaticResource ToolButton}" Content="&#xE72A;"
+                            ToolTip="Вперёд" Click="Forward_Click" IsEnabled="False"/>
+                    <Button Style="{StaticResource ToolButton}" Content="&#xE72C;"
+                            ToolTip="Обновить" Click="Reload_Click"/>
+                </StackPanel>
+
+                <TextBlock x:Name="StatusText" Grid.Column="2" Foreground="{DynamicResource TextSecondary}"
+                           FontSize="12" VerticalAlignment="Center" Margin="12,0"
+                           TextTrimming="CharacterEllipsis"/>
+
+                <TextBlock x:Name="ZoomText" Grid.Column="3" Text="100%"
+                           Foreground="{DynamicResource TextSecondary}" FontSize="12"
+                           VerticalAlignment="Center" Margin="8,0,10,0"
+                           ToolTip="Текущий масштаб страницы"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition x:Name="DevPanelColumn" Width="0"/>
+            </Grid.ColumnDefinitions>
+
+            <wv2:WebView2 x:Name="Web" Grid.Column="0"/>
+
+            <GridSplitter x:Name="DevSplitter" Grid.Column="1" Width="4"
+                          HorizontalAlignment="Stretch"
+                          Background="{DynamicResource Separator}"
+                          ResizeBehavior="CurrentAndNext"
+                          Visibility="Collapsed"/>
+
+            <Border x:Name="DevPanel" Grid.Column="2"
+                    Background="{DynamicResource ToolbarBg}"
+                    BorderBrush="{DynamicResource ToolbarBorder}"
+                    BorderThickness="1,0,0,0"
+                    Visibility="Collapsed">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="8,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Инструменты разработчика" FontSize="12"
+                                   Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                        <Button Grid.Column="1" Style="{StaticResource PanelButton}" Content="Полные DevTools" Click="FullDevTools_Click"/>
+                        <Button Grid.Column="2" Style="{StaticResource PanelButton}" Content="✕" Click="CloseDevPanel_Click"/>
+                    </Grid>
+
+                    <TabControl Grid.Row="1" x:Name="DevTabs" Background="Transparent"
+                                BorderThickness="0" Foreground="{DynamicResource TextPrimary}">
+                        <TabItem Header="Консоль">
+                            <Grid Margin="6">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBox x:Name="ConsoleOutput" Grid.Row="0" IsReadOnly="True"
+                                         AcceptsReturn="True" TextWrapping="NoWrap"
+                                         VerticalScrollBarVisibility="Auto"
+                                         FontFamily="Consolas" FontSize="12"
+                                         Background="{DynamicResource MenuPopupBg}"
+                                         Foreground="{DynamicResource TextPrimary}"
+                                         BorderBrush="{DynamicResource MenuPopupBorder}"/>
+                                <Grid Grid.Row="1" Margin="0,6,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox x:Name="ConsoleInput" Grid.Column="0"
+                                             FontFamily="Consolas" FontSize="12"
+                                             Background="{DynamicResource MenuPopupBg}"
+                                             Foreground="{DynamicResource TextPrimary}"
+                                             BorderBrush="{DynamicResource MenuPopupBorder}"
+                                             KeyDown="ConsoleInput_KeyDown"/>
+                                    <Button Grid.Column="1" Style="{StaticResource PanelButton}" Content="Выполнить" Click="RunConsole_Click"/>
+                                    <Button Grid.Column="2" Style="{StaticResource PanelButton}" Content="Очистить" Click="ClearConsole_Click"/>
+                                </Grid>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="Журнал">
+                            <Grid Margin="6">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBox x:Name="LogOutput" Grid.Row="0" IsReadOnly="True"
+                                         AcceptsReturn="True" TextWrapping="NoWrap"
+                                         VerticalScrollBarVisibility="Auto"
+                                         FontFamily="Consolas" FontSize="12"
+                                         Background="{DynamicResource MenuPopupBg}"
+                                         Foreground="{DynamicResource TextPrimary}"
+                                         BorderBrush="{DynamicResource MenuPopupBorder}"/>
+                                <Button Grid.Row="1" Style="{StaticResource PanelButton}" Content="Обновить"
+                                        HorizontalAlignment="Left" Margin="0,6,0,0" Click="RefreshLog_Click"/>
+                            </Grid>
+                        </TabItem>
+
+                        <TabItem Header="Данные">
+                            <Grid Margin="6">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBox x:Name="SettingsOutput" Grid.Row="0" IsReadOnly="True"
+                                         AcceptsReturn="True" TextWrapping="NoWrap"
+                                         VerticalScrollBarVisibility="Auto"
+                                         FontFamily="Consolas" FontSize="12"
+                                         Background="{DynamicResource MenuPopupBg}"
+                                         Foreground="{DynamicResource TextPrimary}"
+                                         BorderBrush="{DynamicResource MenuPopupBorder}"/>
+                                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,6,0,0">
+                                    <Button Style="{StaticResource PanelButton}" Content="Обновить" Click="RefreshSettings_Click"/>
+                                    <Button Style="{StaticResource PanelButton}" Content="Папка" Click="OpenDataFolder_Click"/>
+                                </StackPanel>
+                            </Grid>
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

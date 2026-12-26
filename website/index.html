@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepSeek для Windows — настольный клиент с открытым кодом</title>
+  <meta name="description" content="Неофициальный настольный клиент DeepSeek для Windows 10/11: темы, экспорт чатов, режим производительности, обновления с GitHub. Открытый код, лицензия MIT.">
+  <link rel="icon" href="app.ico">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#" aria-label="DeepSeek для Windows — на главную">
+      <img src="app.ico" alt="" width="36" height="36">
+      <span>DeepSeek <small>Windows</small></span>
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#features">Возможности</a>
+      <a href="#updates">Обновления</a>
+      <a href="#download">Скачать</a>
+      <a href="https://github.com/GFFRGOOGLE/DeepSeek" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Неофициальный настольный клиент · Open Source</span>
+        <h1>DeepSeek<br><span>на вашем компьютере</span></h1>
+        <p class="lead">
+          Отдельное окно для чата с DeepSeek без лишних вкладок. Тёмная и светлая темы,
+          экспорт переписки, режим производительности и обновления прямо из приложения.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/GFFRGOOGLE/DeepSeek/releases/latest/download/DeepSeek-Setup-1.0.0.msi">
+            Скачать для Windows
+          </a>
+          <a class="btn ghost" href="https://github.com/GFFRGOOGLE/DeepSeek" target="_blank" rel="noopener">
+            Исходный код
+          </a>
+        </div>
+        <ul class="badges" aria-label="Параметры">
+          <li>Windows 10/11 x64</li>
+          <li>Версия 1.0.0</li>
+          <li>Бесплатно</li>
+          <li>MIT</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="window">
+          <div class="titlebar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="window-title">DeepSeek</span>
+            <span class="zoom">100%</span>
+          </div>
+          <div class="menubar">
+            <span>Приложение</span><span>Редактировать</span><span>Вид</span>
+          </div>
+          <div class="window-body">
+            <aside class="sidebar">
+              <div class="new-chat">+ Новый чат</div>
+              <div class="chat-item active">Настройка проекта</div>
+              <div class="chat-item">Идеи для сайта</div>
+              <div class="chat-item">Экспорт переписки</div>
+              <div class="chat-item">Помощь с кодом</div>
+              <div class="chat-item">Планы на неделю</div>
+            </aside>
+            <div class="chat">
+              <div class="msg user">Помоги собрать настольное приложение для Windows.</div>
+              <div class="msg bot">
+                <strong>Готово.</strong> Вот структура проекта и шаги сборки.
+                <span class="line"></span>
+                <span class="line short"></span>
+              </div>
+              <div class="msg user">Добавь тёмную тему и экспорт чатов.</div>
+              <div class="msg bot">
+                Тема переключается в настройках, чаты сохраняются в Markdown.
+                <span class="line"></span>
+                <span class="line short"></span>
+              </div>
+              <div class="composer">Сообщение для DeepSeek…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="section-head">
+        <span class="eyebrow">Возможности</span>
+        <h2>Всё нужное — в одном окне</h2>
+        <p>Клиент повторяет сайт DeepSeek и добавляет удобства для Windows.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <span class="card-num">01</span>
+          <h3>Нативное окно</h3>
+          <p>WPF и WebView2: приложение запускается как обычная программа Windows, без браузерных вкладок.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">02</span>
+          <h3>Темы и масштаб</h3>
+          <p>Системная, тёмная или светлая тема, выбор языка сайта и масштаб страницы от 80 до 150%.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">03</span>
+          <h3>Экспорт чатов</h3>
+          <p>Сохраняйте текущий чат или выбранные чаты в Markdown. Можно создать папку «Дипсик чаты» в Документах.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">04</span>
+          <h3>Режим производительности</h3>
+          <p>Отключает анимации и тяжёлые эффекты. Рассуждения модели автоматически сворачиваются.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">05</span>
+          <h3>Обновления с GitHub</h3>
+          <p>Проверка новых версий, описание изменений, скачивание MSI и установка прямо из приложения.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">06</span>
+          <h3>Открытый код</h3>
+          <p>Исходники доступны на GitHub под лицензией MIT. Можно изучить, собрать и доработать под себя.</p>
+        </article>
+      </div>
+
+      <ul class="small-features">
+        <li>Только одно окно приложения</li>
+        <li>Автозапуск при входе в Windows</li>
+        <li>Сворачивание рассуждений</li>
+        <li>Открытие чата в браузере</li>
+        <li>Встроенная панель разработчика</li>
+        <li>Журнал приложения</li>
+      </ul>
+    </section>
+
+    <section id="updates" class="section split">
+      <div>
+        <span class="eyebrow">Обновления</span>
+        <h2>Новые версии приходят с GitHub</h2>
+        <p>
+          Приложение обращается к релизам репозитория, сравнивает версии и показывает,
+          что изменилось. Установщик можно скачать и запустить без перехода в браузер.
+          Автопроверка выполняется при запуске не чаще раза в 24 часа.
+        </p>
+        <a class="btn ghost" href="https://github.com/GFFRGOOGLE/DeepSeek/releases" target="_blank" rel="noopener">
+          Все релизы
+        </a>
+      </div>
+      <ol class="steps">
+        <li>
+          <strong>Проверка</strong>
+          <span>Приложение запрашивает последний релиз GitHub.</span>
+        </li>
+        <li>
+          <strong>Сравнение версий</strong>
+          <span>Если тег выше установленной версии, появляется предложение обновиться.</span>
+        </li>
+        <li>
+          <strong>Установка</strong>
+          <span>MSI скачивается в папку данных, проверяется и устанавливается с перезапуском.</span>
+        </li>
+      </ol>
+    </section>
+
+    <section id="download" class="section download">
+      <span class="eyebrow">Скачать</span>
+      <h2>DeepSeek 1.0.0 для Windows</h2>
+      <p class="download-note">
+        Установка для текущего пользователя, права администратора не нужны.
+        Требуется Windows 10/11 x64 и Microsoft Edge WebView2 Runtime.
+      </p>
+      <div class="download-grid">
+        <a class="download-card primary-card" href="https://github.com/GFFRGOOGLE/DeepSeek/releases/latest/download/DeepSeek-Setup-1.0.0.msi">
+          <span class="download-kind">Установщик</span>
+          <strong>DeepSeek-Setup-1.0.0.msi</strong>
+          <span class="download-meta">Рекомендуется · ярлыки в Пуске и на рабочем столе</span>
+        </a>
+        <a class="download-card" href="https://github.com/GFFRGOOGLE/DeepSeek/releases/latest/download/DeepSeek.exe">
+          <span class="download-kind">Портативная версия</span>
+          <strong>DeepSeek.exe</strong>
+          <span class="download-meta">Без установки · один исполняемый файл</span>
+        </a>
+      </div>
+      <p class="download-links">
+        <a href="https://github.com/GFFRGOOGLE/DeepSeek/releases" target="_blank" rel="noopener">Все релизы и контрольные суммы</a>
+        <span>·</span>
+        <a href="https://github.com/GFFRGOOGLE/DeepSeek" target="_blank" rel="noopener">Исходный код</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>DeepSeek для Windows</strong>
+      <span>Неофициальный клиент. Не связан с DeepSeek.</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/GFFRGOOGLE/DeepSeek" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/GFFRGOOGLE/DeepSeek/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>
+      <span>© 2026 GFFRGOOGLE</span>
+    </div>
+  </footer>
+</body>
+</html>

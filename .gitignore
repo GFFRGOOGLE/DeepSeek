@@ -1,0 +1,27 @@
+# Build outputs
+bin/
+obj/
+dist/
+publish/
+.vs/
+*.wixpdb
+*.user
+*.suo
+
+# Local release artifacts
+release/
+*.msi
+*.msix
+*.zip
+
+# Logs and local data
+*.log
+*.tmp
+Thumbs.db
+settings.json
+
+# Tokens and secrets
+*.env
+.env
+*.token
+github-token.txt
